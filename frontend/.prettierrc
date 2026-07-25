@@ -1,0 +1,12 @@
+{
+  "tabWidth": 2,
+  "printWidth": 90,
+  "endOfLine": "auto",
+  "arrowParens": "always",
+  "trailingComma": "es5",
+  "useTabs": false,
+  "singleQuote": true,
+  "jsxSingleQuote": true,
+  "bracketSpacing": true,
+  "plugins": ["prettier-plugin-organize-imports"]
+}
