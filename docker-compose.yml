@@ -1,0 +1,27 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: url-checker-backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      ALLOWED_ORIGINS: http://localhost:8080
+      HEAD_TIMEOUT_MS: 10000
+      ARTIFICIAL_DELAY_MAX_MS: 10000
+      MAX_URLS_PER_JOB: 500
+    ports:
+      - '3000:3000'
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: /api/
+    container_name: url-checker-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - '8080:80'
